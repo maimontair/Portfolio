@@ -3,7 +3,8 @@ date: '2025-07-01'
 title: 'Excerra Studio'
 cover: './demo.png'
 github: ''
-external: 'https://excerra.studio'
+external: ''
+cta: ''
 tech:
   - TypeScript
   - Node.js
