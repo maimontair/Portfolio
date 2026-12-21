@@ -11,3 +11,9 @@ package-lock.json
 .vscode/
 .claude/*
 docs/*
+# Kept local on purpose (owner's choice)
+CLAUDE.md
+
+# Test output
+test-results/
+playwright-report/
