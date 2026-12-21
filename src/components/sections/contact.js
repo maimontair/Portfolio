@@ -65,9 +65,9 @@ const Contact = () => {
       <h2 className="title">Get In Touch</h2>
 
       <p>
-        I'm currently open to senior engineering and founding engineer roles, as well as consulting
-        on backend architecture and AI pipeline design. Whether you have a project, an opportunity,
-        or just want to talk shop — my inbox is always open.
+        I'm currently open to senior and mid-level backend or full-stack engineering roles on
+        established teams. Whether you have an opportunity or just want to talk shop, my inbox is
+        always open.
       </p>
 
       <a className="email-link" href={`mailto:${email}`}>
