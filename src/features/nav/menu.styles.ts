@@ -40,7 +40,7 @@ export const StyledHamburgerButton = styled.button<{ $menuOpen: boolean }>`
     width: var(--hamburger-width);
     height: 2px;
     border-radius: var(--border-radius);
-    background-color: var(--green);
+    background-color: var(--accent);
     transition-duration: 0.22s;
     transition-property: transform;
     transition-delay: ${props => (props.$menuOpen ? `0.12s` : `0s`)};
@@ -58,7 +58,7 @@ export const StyledHamburgerButton = styled.button<{ $menuOpen: boolean }>`
       width: var(--hamburger-width);
       height: 2px;
       border-radius: 4px;
-      background-color: var(--green);
+      background-color: var(--accent);
       transition-timing-function: ease;
       transition-duration: 0.15s;
       transition-property: transform;
@@ -92,8 +92,8 @@ export const StyledSidebar = styled.aside<{ $menuOpen: boolean }>`
     width: min(75vw, 400px);
     height: 100vh;
     outline: 0;
-    background-color: var(--light-navy);
-    box-shadow: -10px 0px 30px -15px var(--navy-shadow);
+    background-color: var(--surface);
+    box-shadow: -10px 0px 30px -15px var(--shadow);
     z-index: 9;
     transform: translateX(${props => (props.$menuOpen ? 0 : 100)}vw);
     visibility: ${props => (props.$menuOpen ? 'visible' : 'hidden')};
@@ -104,7 +104,7 @@ export const StyledSidebar = styled.aside<{ $menuOpen: boolean }>`
     ${({ theme }) => theme.mixins.flexBetween};
     width: 100%;
     flex-direction: column;
-    color: var(--lightest-slate);
+    color: var(--text);
     font-family: var(--font-mono);
     text-align: center;
   }
@@ -129,7 +129,7 @@ export const StyledSidebar = styled.aside<{ $menuOpen: boolean }>`
         content: '0' counter(item) '.';
         display: block;
         margin-bottom: 5px;
-        color: var(--green);
+        color: var(--accent);
         font-size: var(--fz-sm);
       }
     }

@@ -12,7 +12,7 @@ export const StyledHeader = styled.header<{
   padding: 0px 50px;
   width: 100%;
   height: var(--nav-height);
-  background-color: color-mix(in srgb, var(--navy) 85%, transparent);
+  background-color: color-mix(in srgb, var(--bg) 85%, transparent);
   filter: none !important;
   pointer-events: auto !important;
   user-select: auto !important;
@@ -33,8 +33,8 @@ export const StyledHeader = styled.header<{
       css`
         height: var(--nav-scroll-height);
         transform: translateY(0px);
-        background-color: color-mix(in srgb, var(--navy) 85%, transparent);
-        box-shadow: 0 10px 30px -10px var(--navy-shadow);
+        background-color: color-mix(in srgb, var(--bg) 85%, transparent);
+        box-shadow: 0 10px 30px -10px var(--shadow);
       `};
 
     ${props =>
@@ -43,7 +43,7 @@ export const StyledHeader = styled.header<{
       css`
         height: var(--nav-scroll-height);
         transform: translateY(calc(var(--nav-scroll-height) * -1));
-        box-shadow: 0 10px 30px -10px var(--navy-shadow);
+        box-shadow: 0 10px 30px -10px var(--shadow);
       `};
   }
 `;
@@ -52,7 +52,7 @@ export const StyledNav = styled.nav`
   ${({ theme }) => theme.mixins.flexBetween};
   position: relative;
   width: 100%;
-  color: var(--lightest-slate);
+  color: var(--text);
   font-family: var(--font-mono);
   counter-reset: item 0;
   z-index: 12;
@@ -61,7 +61,7 @@ export const StyledNav = styled.nav`
     ${({ theme }) => theme.mixins.flexCenter};
 
     a {
-      color: var(--green);
+      color: var(--accent);
       width: 42px;
       height: 42px;
       position: relative;
@@ -87,7 +87,7 @@ export const StyledNav = styled.nav`
             transition: var(--transition);
           }
           polygon {
-            fill: var(--navy);
+            fill: var(--bg);
           }
         }
       }
@@ -130,7 +130,7 @@ export const StyledLinks = styled.div`
         &:before {
           content: '0' counter(item) '.';
           margin-right: 5px;
-          color: var(--green);
+          color: var(--accent);
           font-size: var(--fz-xxs);
           text-align: right;
         }

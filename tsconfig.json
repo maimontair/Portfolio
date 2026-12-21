@@ -29,6 +29,7 @@
     "vitest.config.mts",
     "playwright.config.ts",
     "gatsby-config.mjs",
-    "gatsby-node.mjs"
+    "gatsby-node.mjs",
+    "gatsby-browser.mjs"
   ]
 }

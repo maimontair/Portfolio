@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled from 'styled-components';
 import usePrefersReducedMotion from '@/hooks/usePrefersReducedMotion';
+import { email } from '@/lib/config';
 import { loaderDelay, navDelay } from '@/lib/utils';
 
 const StyledHeroSection = styled.section`
@@ -19,7 +20,7 @@ const StyledHeroSection = styled.section`
 
   .hero-intro {
     margin: 0 0 30px 4px;
-    color: var(--green);
+    color: var(--accent);
     font-family: var(--font-mono);
     font-size: clamp(var(--fz-sm), 5vw, var(--fz-md));
     font-weight: 400;
@@ -32,8 +33,8 @@ const StyledHeroSection = styled.section`
   .hero-tagline {
     margin: 5px 0 0;
     font-weight: 600;
-    color: var(--slate);
-    line-height: 0.9;
+    color: var(--text-muted);
+    line-height: 1.1;
   }
 
   p:not(.hero-intro):not(.hero-tagline) {
@@ -41,9 +42,19 @@ const StyledHeroSection = styled.section`
     max-width: 540px;
   }
 
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+  }
+
   .email-link {
     ${({ theme }) => theme.mixins.bigButton};
-    margin-top: 50px;
+  }
+
+  .work-link {
+    ${({ theme }) => theme.mixins.ghostButton};
   }
 `;
 
@@ -77,7 +88,18 @@ const Hero = () => {
     </>
   );
 
-  const items = [one, two, three, four];
+  const five = (
+    <div className="hero-actions">
+      <a className="email-link" href={`mailto:${email}`}>
+        Say hello
+      </a>
+      <a className="work-link" href="#jobs">
+        See my experience
+      </a>
+    </div>
+  );
+
+  const items = [one, two, three, four, five];
 
   return (
     <StyledHeroSection>

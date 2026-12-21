@@ -2,35 +2,33 @@ import { css } from 'styled-components';
 
 const variables = css`
   :root {
-    --dark-navy: #111415;
-    --navy: #17191a;
-    --light-navy: #1f2627;
-    --lightest-navy: #273231;
-    --navy-shadow: rgba(17, 20, 21, 0.8);
-    --dark-slate: #5a4438;
-    --slate: #a3887a; /* was #8a6e60: lightened to meet 4.5:1 contrast */
-    --light-slate: #c4a898;
-    --lightest-slate: #e0d0c6;
-    --white: #f5ece4;
-    --green: #b78069; /* was #ad6e54: lightened to meet 4.5:1 contrast */
-    --green-tint: rgba(183, 128, 105, 0.1);
-    --pink: #eec5a0;
-    --blue: #c98a6e;
+    /* Colors: ink background, cool grays, muted periwinkle accent. All text pairs pass 4.5:1. */
+    --bg-deep: #0b0d10;
+    --bg: #101317;
+    --surface: #171b21;
+    --border: #262c35;
+    --shadow: rgba(5, 6, 8, 0.7);
+    --text-faint: #4a525c;
+    --text-muted: #98a1ac;
+    --text-soft: #c2c8d0;
+    --text: #e4e7eb;
+    --text-strong: #f5f6f8;
+    --accent: #a8b1d6;
+    --accent-tint: rgba(168, 177, 214, 0.1);
 
-    --font-sans:
-      'Calibre', 'Inter', 'San Francisco', 'SF Pro Text', -apple-system, system-ui, sans-serif;
-    --font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
+    --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
     --fz-xxs: 12px;
     --fz-xs: 13px;
     --fz-sm: 14px;
-    --fz-md: 16px;
-    --fz-lg: 18px;
-    --fz-xl: 20px;
-    --fz-xxl: 22px;
-    --fz-heading: 32px;
+    --fz-md: 15px;
+    --fz-lg: 17px;
+    --fz-xl: 18px;
+    --fz-xxl: 20px;
+    --fz-heading: 28px;
 
-    --border-radius: 4px;
+    --border-radius: 8px;
     --nav-height: 100px;
     --nav-scroll-height: 70px;
 

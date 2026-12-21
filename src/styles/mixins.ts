@@ -13,6 +13,7 @@ export type MixinName =
   | 'button'
   | 'smallButton'
   | 'bigButton'
+  | 'ghostButton'
   | 'boxShadow'
   | 'fancyList'
   | 'resetList';
@@ -21,22 +22,31 @@ export type MixinName =
 export type Mixin = FlattenInterpolation<ThemeProps<DefaultTheme>>;
 
 const button = css`
-  color: var(--green);
-  background-color: transparent;
-  border: 1px solid var(--green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bg);
+  background-color: var(--accent);
+  border: 1px solid var(--accent);
   border-radius: var(--border-radius);
-  font-size: var(--fz-xs);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-size: var(--fz-sm);
+  font-weight: 600;
   line-height: 1;
   text-decoration: none;
-  padding: 1.25rem 1.75rem;
+  padding: 0.875rem 1.25rem;
   transition: var(--transition);
 
   &:hover,
   &:focus-visible {
-    outline: none;
-    box-shadow: 4px 4px 0 0 var(--green);
-    transform: translate(-5px, -5px);
+    color: var(--bg);
+    background-color: var(--text);
+    border-color: var(--text);
+    transform: translateY(-1px);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
   &:after {
     display: none !important;
@@ -44,6 +54,35 @@ const button = css`
 `;
 
 const mixins: Readonly<Record<MixinName, Mixin>> = {
+  /** Secondary action: outlined, same size as bigButton. */
+  ghostButton: css`
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    background-color: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius);
+    font-family: var(--font-sans);
+    font-size: var(--fz-md);
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    padding: 1rem 1.5rem;
+    transition: var(--transition);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--text-strong);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+  `,
+
   flexCenter: css`
     display: flex;
     justify-content: center;
@@ -66,7 +105,7 @@ const mixins: Readonly<Record<MixinName, Mixin>> = {
 
     &:hover,
     &:focus-visible {
-      color: var(--green);
+      color: var(--accent);
       outline: 0;
     }
   `,
@@ -74,18 +113,18 @@ const mixins: Readonly<Record<MixinName, Mixin>> = {
   inlineLink: css`
     display: inline-block;
     position: relative;
-    color: var(--green);
+    color: var(--accent);
     transition: var(--transition);
 
     &:hover,
     &:focus-visible {
-      color: var(--green);
+      color: var(--accent);
       outline: 0;
       &:after {
         width: 100%;
       }
       & > * {
-        color: var(--green) !important;
+        color: var(--accent) !important;
         transition: var(--transition);
       }
     }
@@ -96,7 +135,7 @@ const mixins: Readonly<Record<MixinName, Mixin>> = {
       height: 1px;
       position: relative;
       bottom: 0.37em;
-      background-color: var(--green);
+      background-color: var(--accent);
       opacity: 0.5;
       @media (prefers-reduced-motion: no-preference) {
         transition: var(--transition);
@@ -107,22 +146,31 @@ const mixins: Readonly<Record<MixinName, Mixin>> = {
   button,
 
   smallButton: css`
-    color: var(--green);
-    background-color: transparent;
-    border: 1px solid var(--green);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg);
+    background-color: var(--accent);
+    border: 1px solid var(--accent);
     border-radius: var(--border-radius);
-    padding: 0.75rem 1rem;
+    font-family: var(--font-sans);
     font-size: var(--fz-xs);
-    font-family: var(--font-mono);
+    font-weight: 600;
     line-height: 1;
     text-decoration: none;
+    padding: 0.625rem 1rem;
     transition: var(--transition);
 
     &:hover,
     &:focus-visible {
-      outline: none;
-      box-shadow: 3px 3px 0 0 var(--green);
-      transform: translate(-4px, -4px);
+      color: var(--bg);
+      background-color: var(--text);
+      border-color: var(--text);
+      transform: translateY(-1px);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
     &:after {
       display: none !important;
@@ -130,22 +178,31 @@ const mixins: Readonly<Record<MixinName, Mixin>> = {
   `,
 
   bigButton: css`
-    color: var(--green);
-    background-color: transparent;
-    border: 1px solid var(--green);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg);
+    background-color: var(--accent);
+    border: 1px solid var(--accent);
     border-radius: var(--border-radius);
-    padding: 1.25rem 1.75rem;
-    font-size: var(--fz-sm);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
+    font-size: var(--fz-md);
+    font-weight: 600;
     line-height: 1;
     text-decoration: none;
+    padding: 1rem 1.5rem;
     transition: var(--transition);
 
     &:hover,
     &:focus-visible {
-      outline: none;
-      box-shadow: 4px 4px 0 0 var(--green);
-      transform: translate(-5px, -5px);
+      color: var(--bg);
+      background-color: var(--text);
+      border-color: var(--text);
+      transform: translateY(-1px);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
     &:after {
       display: none !important;
@@ -153,12 +210,12 @@ const mixins: Readonly<Record<MixinName, Mixin>> = {
   `,
 
   boxShadow: css`
-    box-shadow: 0 10px 30px -15px var(--navy-shadow);
+    box-shadow: 0 10px 30px -15px var(--shadow);
     transition: var(--transition);
 
     &:hover,
     &:focus-visible {
-      box-shadow: 0 20px 30px -15px var(--navy-shadow);
+      box-shadow: 0 20px 30px -15px var(--shadow);
     }
   `,
 
@@ -175,7 +232,7 @@ const mixins: Readonly<Record<MixinName, Mixin>> = {
         content: '▹';
         position: absolute;
         left: 0;
-        color: var(--green);
+        color: var(--accent);
       }
     }
   `,
