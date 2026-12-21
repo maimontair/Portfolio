@@ -11,7 +11,7 @@ const config = {
     title: 'Tair Larson',
     description:
       'Tair Larson is a backend-leaning full-stack engineer building reliable payment, healthcare and AI systems.',
-    siteUrl: 'https://tairlarsonportfolio.netlify.app', // No trailing slash allowed!
+    siteUrl: 'https://tairlarson.com', // No trailing slash allowed!
     image: '/og.png', // Path to your image you placed in the 'static' folder
   },
   plugins: [

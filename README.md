@@ -1,6 +1,6 @@
 # Tair Larson portfolio
 
-Personal site for Tair Larson, live at https://tairlarsonportfolio.netlify.app.
+Personal site for Tair Larson, live at https://tairlarson.com.
 
 Built with Gatsby 5, React 18, TypeScript (strict) and styled-components, hosted on Netlify. The design started from [Brittany Chiang's v4](https://github.com/bchiang7/v4), credited in the site footer as she asks.
 
