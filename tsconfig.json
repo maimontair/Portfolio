@@ -18,14 +18,17 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "types": ["node", "vitest/globals", "@testing-library/jest-dom"],
-    "paths": { "@/*": ["./src/*"] }
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "allowJs": true
   },
   "include": [
     "src",
     "e2e",
-    "gatsby-config.ts",
-    "gatsby-node.ts",
     "vitest.config.mts",
-    "playwright.config.ts"
+    "playwright.config.ts",
+    "gatsby-config.mjs",
+    "gatsby-node.mjs"
   ]
 }

@@ -26,11 +26,8 @@ export const navLinks: readonly NavLink[] = [
 
 export const resumeUrl = '/resume.pdf';
 
-export const colors = {
-  green: '#b78069',
-  navy: '#17191a',
-  darkNavy: '#111415',
-} as const;
+// Shared with gatsby-config.mjs (manifest colors), so it lives in JSON.
+export { default as colors } from './colors.json';
 
 export const srConfig = (
   delay = 200,

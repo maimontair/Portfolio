@@ -48,6 +48,6 @@ export default tseslint.config(
       ],
     },
   },
-  { files: ['**/*.mjs'], ...tseslint.configs.disableTypeChecked },
+  { files: ['eslint.config.mjs', 'prettier.config.mjs'], ...tseslint.configs.disableTypeChecked },
   prettier,
 );

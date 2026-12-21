@@ -1,7 +1,11 @@
-import type { GatsbyConfig } from 'gatsby';
-import { colors } from './src/lib/config';
+// @ts-check
+// Plain ESM (not TypeScript) on purpose: Netlify restores Gatsby's .cache after Gatsby compiles
+// a gatsby-config.ts, which deletes the compiled file and breaks the build.
+// Type-checked through JSDoc (see tsconfig.json).
+import colors from './src/lib/colors.json' with { type: 'json' };
 
-const config: GatsbyConfig = {
+/** @type {import('gatsby').GatsbyConfig} */
+const config = {
   jsxRuntime: 'automatic',
   siteMetadata: {
     title: 'Tair Larson',
@@ -35,14 +39,14 @@ const config: GatsbyConfig = {
       resolve: `gatsby-source-filesystem`,
       options: {
         name: `images`,
-        path: `${__dirname}/src/images`,
+        path: `${import.meta.dirname}/src/images`,
       },
     },
     {
       resolve: 'gatsby-source-filesystem',
       options: {
         name: 'content',
-        path: `${__dirname}/content/`,
+        path: `${import.meta.dirname}/content/`,
       },
     },
     {
