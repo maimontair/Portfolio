@@ -10,13 +10,15 @@ const elements = css`
   h6 {
     margin: 0 0 10px 0;
     font-weight: 600;
-    color: var(--lightest-slate);
+    color: var(--text);
     line-height: 1.1;
   }
 
   .big-heading {
     margin: 0;
-    font-size: clamp(40px, 8vw, 80px);
+    font-size: clamp(40px, 7vw, 72px);
+    letter-spacing: -0.025em;
+    line-height: 1.05;
   }
 
   .medium-heading {
@@ -30,7 +32,8 @@ const elements = css`
     position: relative;
     margin: 10px 0 40px;
     width: 100%;
-    font-size: clamp(26px, 5vw, var(--fz-heading));
+    font-size: clamp(24px, 5vw, var(--fz-heading));
+    letter-spacing: -0.015em;
     white-space: nowrap;
 
     &:before {
@@ -39,7 +42,7 @@ const elements = css`
       counter-increment: section;
       content: '0' counter(section) '.';
       margin-right: 10px;
-      color: var(--green);
+      color: var(--accent);
       font-family: var(--font-mono);
       font-size: clamp(var(--fz-md), 3vw, var(--fz-xl));
       font-weight: 400;
@@ -58,7 +61,7 @@ const elements = css`
       width: 300px;
       height: 1px;
       margin-left: 20px;
-      background-color: var(--lightest-navy);
+      background-color: var(--border);
 
       @media (max-width: 1080px) {
         width: 200px;
@@ -106,7 +109,7 @@ const elements = css`
 
     &:hover,
     &:focus {
-      color: var(--green);
+      color: var(--accent);
     }
 
     &.inline-link {
@@ -149,8 +152,8 @@ const elements = css`
     }
 
     & > code {
-      background-color: var(--light-navy);
-      color: var(--white);
+      background-color: var(--surface);
+      color: var(--text-strong);
       font-size: var(--fz-sm);
       border-radius: var(--border-radius);
       padding: 0.3em 0.5em;
@@ -171,14 +174,14 @@ const elements = css`
           content: '▹';
           position: absolute;
           left: 0;
-          color: var(--green);
+          color: var(--accent);
         }
       }
     }
   }
 
   blockquote {
-    border-left-color: var(--green);
+    border-left-color: var(--accent);
     border-left-style: solid;
     border-left-width: 1px;
     margin-left: 0px;
@@ -192,7 +195,7 @@ const elements = css`
   }
 
   hr {
-    background-color: var(--lightest-navy);
+    background-color: var(--border);
     height: 1px;
     border-width: 0px;
     border-style: initial;
@@ -218,8 +221,8 @@ const elements = css`
 
     &:hover,
     &:focus {
-      background-color: var(--green);
-      color: var(--navy);
+      background-color: var(--accent);
+      color: var(--bg);
       top: 0;
       left: 0;
       width: auto;
@@ -232,11 +235,11 @@ const elements = css`
   }
 
   #logo {
-    color: var(--green);
+    color: var(--accent);
   }
 
   .overline {
-    color: var(--green);
+    color: var(--accent);
     font-family: var(--font-mono);
     font-size: var(--fz-md);
     font-weight: 400;

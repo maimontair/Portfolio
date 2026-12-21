@@ -40,10 +40,9 @@ test.describe('home page', () => {
 
     test('has a working email link and resume link', async ({ page, isMobile }) => {
       await page.goto('/');
-      await expect(page.getByRole('link', { name: 'Say Hello' })).toHaveAttribute(
-        'href',
-        /^mailto:/,
-      );
+      await expect(
+        page.locator('#contact').getByRole('link', { name: 'Say Hello' }),
+      ).toHaveAttribute('href', /^mailto:/);
       if (!isMobile) {
         const resume = page.getByRole('navigation', { name: 'Main' }).getByRole('link', {
           name: 'Resume',
