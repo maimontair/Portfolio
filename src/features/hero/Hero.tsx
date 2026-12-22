@@ -9,9 +9,9 @@ const StyledHeroSection = styled.section`
   ${({ theme }) => theme.mixins.flexCenter};
   flex-direction: column;
   align-items: flex-start;
-  min-height: 100vh;
-  height: 100vh;
-  padding: 0;
+  /* A little shorter than the screen, so the next section peeks in and invites a scroll. */
+  min-height: calc(100svh - 140px);
+  padding: var(--nav-height) 0 0;
 
   @media (max-height: 700px) and (min-width: 700px), (max-width: 360px) {
     height: auto;
