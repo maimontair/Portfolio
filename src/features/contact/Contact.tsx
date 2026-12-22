@@ -4,17 +4,17 @@ import useReveal from '@/hooks/useReveal';
 import { email } from '@/lib/config';
 
 const StyledContactSection = styled.section`
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
   max-width: 600px;
   margin: 0 auto;
+  /* Extra room at the bottom so the last section doesn't sit on the footer. */
+  padding-bottom: 140px;
   text-align: center;
 
   @media (max-width: 768px) {
-    min-height: 100vh;
+    padding-bottom: 100px;
   }
 
   .overline {
