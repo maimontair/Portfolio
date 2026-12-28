@@ -38,15 +38,13 @@ const StyledSocialLinks = styled.div`
   }
 `;
 
-const StyledCredit = styled.div`
+const StyledCredit = styled.p`
+  margin: 0;
+  padding: 10px;
   color: var(--text-soft);
   font-family: var(--font-mono);
   font-size: var(--fz-xxs);
   line-height: 1;
-
-  a {
-    padding: 10px;
-  }
 `;
 
 const Footer = () => (
@@ -63,11 +61,7 @@ const Footer = () => (
       </ul>
     </StyledSocialLinks>
 
-    <StyledCredit>
-      <a href="https://github.com/bchiang7/v4">
-        <div>Designed &amp; Built by Brittany Chiang</div>
-      </a>
-    </StyledCredit>
+    <StyledCredit>© {new Date().getFullYear()} Tair Larson</StyledCredit>
   </StyledFooter>
 );
 

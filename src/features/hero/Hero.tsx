@@ -9,9 +9,9 @@ const StyledHeroSection = styled.section`
   ${({ theme }) => theme.mixins.flexCenter};
   flex-direction: column;
   align-items: flex-start;
-  /* A little shorter than the screen, so the next section peeks in and invites a scroll. */
-  min-height: calc(100svh - 140px);
-  padding: var(--nav-height) 0 0;
+  /* The hero owns the first screen; About starts below the fold. */
+  min-height: 100svh;
+  padding: var(--nav-height) 0 40px;
 
   @media (max-height: 700px) and (min-width: 700px), (max-width: 360px) {
     height: auto;
@@ -38,15 +38,21 @@ const StyledHeroSection = styled.section`
   }
 
   p:not(.hero-intro):not(.hero-tagline) {
-    margin: 20px 0 0;
-    max-width: 540px;
+    margin: 28px 0 0;
+    max-width: 600px;
+    font-size: var(--fz-xl);
+    line-height: 1.5;
+
+    @media (max-width: 480px) {
+      font-size: var(--fz-lg);
+    }
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 40px;
+    margin-top: 44px;
   }
 
   .email-link {

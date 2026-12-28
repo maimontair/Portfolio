@@ -1,8 +1,6 @@
 import styled from 'styled-components';
 
 export const StyledJobsSection = styled.section`
-  max-width: 700px;
-
   .inner {
     display: flex;
 

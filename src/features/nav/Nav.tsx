@@ -1,35 +1,22 @@
 import { Link } from 'gatsby';
 import { useEffect, useState } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
-import IconHex from '@/components/icons/hex';
 import IconLogo from '@/components/icons/logo';
 import usePrefersReducedMotion from '@/hooks/usePrefersReducedMotion';
-import useScrollDirection from '@/hooks/useScrollDirection';
 import { navLinks, resumeUrl } from '@/lib/config';
 import { loaderDelay } from '@/lib/utils';
 import Menu from './Menu';
 import { StyledHeader, StyledLinks, StyledNav } from './nav.styles';
 
-const LogoMark = () => (
-  <>
-    <div className="hex-container">
-      <IconHex />
-    </div>
-    <div className="logo-container">
-      <IconLogo />
-    </div>
-  </>
-);
-
 const Logo = ({ isHome }: { readonly isHome: boolean }) => (
   <div className="logo">
     {isHome ? (
       <a href="/" aria-label="home">
-        <LogoMark />
+        <IconLogo />
       </a>
     ) : (
       <Link to="/" aria-label="home">
-        <LogoMark />
+        <IconLogo />
       </Link>
     )}
   </div>
@@ -47,7 +34,6 @@ interface NavProps {
 
 const Nav = ({ isHome }: NavProps) => {
   const [isMounted, setIsMounted] = useState(!isHome);
-  const scrollDirection = useScrollDirection({ initialDirection: 'down' });
   const [scrolledToTop, setScrolledToTop] = useState(true);
   const prefersReducedMotion = usePrefersReducedMotion();
 
@@ -78,7 +64,7 @@ const Nav = ({ isHome }: NavProps) => {
   const fadeDownClass = isHome ? 'fadedown' : '';
 
   return (
-    <StyledHeader $scrollDirection={scrollDirection} $scrolledToTop={scrolledToTop}>
+    <StyledHeader $scrolledToTop={scrolledToTop}>
       <StyledNav aria-label="Main">
         {prefersReducedMotion ? (
           <>

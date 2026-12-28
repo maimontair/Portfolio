@@ -1,10 +1,7 @@
 import styled, { css } from 'styled-components';
-import type { ScrollDirection } from '@/hooks/useScrollDirection';
 
-export const StyledHeader = styled.header<{
-  $scrollDirection: ScrollDirection;
-  $scrolledToTop: boolean;
-}>`
+// The nav stays on screen the whole time; once the page scrolls it gets shorter and casts a shadow.
+export const StyledHeader = styled.header<{ $scrolledToTop: boolean }>`
   ${({ theme }) => theme.mixins.flexBetween};
   position: fixed;
   top: 0;
@@ -26,26 +23,12 @@ export const StyledHeader = styled.header<{
     padding: 0 25px;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    ${props =>
-      props.$scrollDirection === 'up' &&
-      !props.$scrolledToTop &&
-      css`
-        height: var(--nav-scroll-height);
-        transform: translateY(0px);
-        background-color: color-mix(in srgb, var(--bg) 85%, transparent);
-        box-shadow: 0 10px 30px -10px var(--shadow);
-      `};
-
-    ${props =>
-      props.$scrollDirection === 'down' &&
-      !props.$scrolledToTop &&
-      css`
-        height: var(--nav-scroll-height);
-        transform: translateY(calc(var(--nav-scroll-height) * -1));
-        box-shadow: 0 10px 30px -10px var(--shadow);
-      `};
-  }
+  ${props =>
+    !props.$scrolledToTop &&
+    css`
+      height: var(--nav-scroll-height);
+      box-shadow: 0 10px 30px -10px var(--shadow);
+    `};
 `;
 
 export const StyledNav = styled.nav`
@@ -54,51 +37,28 @@ export const StyledNav = styled.nav`
   width: 100%;
   color: var(--text);
   font-family: var(--font-mono);
-  counter-reset: item 0;
   z-index: 12;
 
   .logo {
     ${({ theme }) => theme.mixins.flexCenter};
 
     a {
-      color: var(--accent);
+      display: block;
       width: 42px;
       height: 42px;
-      position: relative;
-      z-index: 1;
+      color: var(--accent);
 
-      .hex-container {
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: -1;
+      svg {
+        display: block;
+        user-select: none;
         @media (prefers-reduced-motion: no-preference) {
           transition: var(--transition);
         }
       }
 
-      .logo-container {
-        position: relative;
-        z-index: 1;
-        svg {
-          fill: none;
-          user-select: none;
-          @media (prefers-reduced-motion: no-preference) {
-            transition: var(--transition);
-          }
-          polygon {
-            fill: var(--bg);
-          }
-        }
-      }
-
       &:hover,
-      &:focus {
-        outline: 0;
-        transform: translate(-4px, -4px);
-        .hex-container {
-          transform: translate(4px, 3px);
-        }
+      &:focus-visible {
+        color: var(--text-strong);
       }
     }
   }
@@ -121,19 +81,10 @@ export const StyledLinks = styled.div`
     li {
       margin: 0 5px;
       position: relative;
-      counter-increment: item 1;
       font-size: var(--fz-xs);
 
       a {
         padding: 10px;
-
-        &:before {
-          content: '0' counter(item) '.';
-          margin-right: 5px;
-          color: var(--accent);
-          font-size: var(--fz-xxs);
-          text-align: right;
-        }
       }
     }
   }

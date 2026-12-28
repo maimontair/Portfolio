@@ -28,7 +28,7 @@ const StyledLoader = styled.div<{ $isMounted: boolean }>`
       margin: 0 auto;
       fill: none;
       user-select: none;
-      #B {
+      #letters {
         opacity: 0;
       }
     }
@@ -51,14 +51,14 @@ const Loader = ({ finishLoading }: LoaderProps) => {
 
     loader
       .add({
-        targets: '#logo path',
+        targets: '#logo #frame',
         delay: 300,
         duration: 1500,
         easing: 'easeInOutQuart',
         strokeDashoffset: [anime.setDashoffset, 0],
       })
       .add({
-        targets: '#logo #B',
+        targets: '#logo #letters',
         duration: 700,
         easing: 'easeInOutQuart',
         opacity: 1,
