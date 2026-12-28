@@ -89,7 +89,7 @@ const Jobs = () => {
 
   return (
     <StyledJobsSection id="jobs" ref={revealContainer}>
-      <h2 className="numbered-heading">Where I’ve Worked</h2>
+      <h2 className="section-heading">Where I’ve Worked</h2>
 
       {jobs.length === 0 ? (
         <p>Work history is coming soon.</p>

@@ -6,6 +6,19 @@ const base = css`
     box-sizing: border-box;
     width: 100%;
     scroll-behavior: smooth;
+    /* In-page links land below the fixed nav instead of under it. */
+    scroll-padding-top: var(--nav-scroll-height);
+  }
+
+  /* Set by useReveal in the browser only, so content is never hidden without JavaScript. */
+  [data-reveal] {
+    transition:
+      opacity 0.45s var(--easing),
+      transform 0.45s var(--easing);
+  }
+  [data-reveal='hidden'] {
+    opacity: 0;
+    transform: translateY(12px);
   }
 
   *,
@@ -139,15 +152,15 @@ const base = css`
 
   section {
     margin: 0 auto;
-    padding: 100px 0;
+    padding: 72px 0;
     max-width: 1000px;
 
     @media (max-width: 768px) {
-      padding: 80px 0;
+      padding: 56px 0;
     }
 
     @media (max-width: 480px) {
-      padding: 60px 0;
+      padding: 44px 0;
     }
   }
 `;

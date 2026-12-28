@@ -16,7 +16,7 @@ const elements = css`
 
   .big-heading {
     margin: 0;
-    font-size: clamp(40px, 7vw, 72px);
+    font-size: clamp(44px, 7.5vw, 84px);
     letter-spacing: -0.025em;
     line-height: 1.05;
   }
@@ -26,52 +26,22 @@ const elements = css`
     font-size: clamp(40px, 8vw, 60px);
   }
 
-  .numbered-heading {
+  /* Section title with a hairline that runs to the right edge of the content column. */
+  .section-heading {
     display: flex;
     align-items: center;
-    position: relative;
-    margin: 10px 0 40px;
+    gap: 20px;
+    margin: 0 0 40px;
     width: 100%;
     font-size: clamp(24px, 5vw, var(--fz-heading));
     letter-spacing: -0.015em;
     white-space: nowrap;
 
-    &:before {
-      position: relative;
-      bottom: 4px;
-      counter-increment: section;
-      content: '0' counter(section) '.';
-      margin-right: 10px;
-      color: var(--accent);
-      font-family: var(--font-mono);
-      font-size: clamp(var(--fz-md), 3vw, var(--fz-xl));
-      font-weight: 400;
-
-      @media (max-width: 480px) {
-        margin-bottom: -3px;
-        margin-right: 5px;
-      }
-    }
-
     &:after {
       content: '';
-      display: block;
-      position: relative;
-      top: -5px;
-      width: 300px;
+      flex: 1;
       height: 1px;
-      margin-left: 20px;
       background-color: var(--border);
-
-      @media (max-width: 1080px) {
-        width: 200px;
-      }
-      @media (max-width: 768px) {
-        width: 100%;
-      }
-      @media (max-width: 600px) {
-        margin-left: 10px;
-      }
     }
   }
 

@@ -13,7 +13,7 @@ export const onCreateWebpackConfig = ({ stage, loaders, actions }) => {
     const nullLoader = /** @type {() => Record<string, unknown>} */ (loaders.null);
     actions.setWebpackConfig({
       module: {
-        rules: [/scrollreveal/, /animejs/, /miniraf/].map(test => ({ test, use: nullLoader() })),
+        rules: [/animejs/].map(test => ({ test, use: nullLoader() })),
       },
     });
   }

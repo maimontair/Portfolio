@@ -20,9 +20,6 @@ Object.defineProperty(window, 'matchMedia', {
   }),
 });
 
-// ScrollReveal needs real layout; tests don't.
-vi.mock('@/lib/sr', () => ({ default: null }));
-
 afterEach(() => {
   cleanup();
 });

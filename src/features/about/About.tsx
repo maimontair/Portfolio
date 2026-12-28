@@ -4,8 +4,6 @@ import styled from 'styled-components';
 import useReveal from '@/hooks/useReveal';
 
 const StyledAboutSection = styled.section`
-  max-width: 900px;
-
   .inner {
     display: grid;
     grid-template-columns: 3fr 2fr;
@@ -80,7 +78,7 @@ const About = () => {
   ];
   return (
     <StyledAboutSection id="about" ref={revealContainer}>
-      <h2 className="numbered-heading">About Me</h2>
+      <h2 className="section-heading">About Me</h2>
 
       <div className="inner">
         <StyledText>
